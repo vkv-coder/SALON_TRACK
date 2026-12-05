@@ -961,7 +961,7 @@ async function loadAllMasterData(){
   try{
     const[custs,svcs]=await Promise.all([sb('rpc/st_get_customers','POST',{p_token:currentUser.session_token}),sb('rpc/st_get_services','POST',{p_token:currentUser.session_token})]);
     allCustomers=custs||[]; allServices=svcs||[];
-  }catch(e){console.error(e);}
+  }catch(e){console.error(e);toast('Could not refresh customer/service lists','error');}
 }
 
 // CUSTOMER TABLE
@@ -979,7 +979,10 @@ async function loadCustomerTable(){
         <td>${c.address||'-'}</td>
         <td>${c.anniversary?formatDate(c.anniversary):'-'}</td>
       </tr>`).join('');
-  }catch(e){console.error(e);}
+  }catch(e){
+    console.error(e);
+    document.getElementById('customerTableBody').innerHTML='<tr><td colspan="5" style="text-align:center;padding:30px;color:var(--text-light)">Could not load. Please try again.</td></tr>';
+  }
 }
 
 function formatDate(d){if(!d)return '-';const dt=new Date(d);return dt.toLocaleDateString('en-IN',{day:'2-digit',month:'short'});}
@@ -1008,7 +1011,10 @@ async function loadServiceList(){
         <div class="list-item-left"><h4>${s.name}</h4></div>
         <div class="list-item-right">₹${s.rate}</div>
       </div>`).join('')+'</div>';
-  }catch(e){console.error(e);}
+  }catch(e){
+    console.error(e);
+    document.getElementById('serviceList').innerHTML='<div class="empty-state"><div class="ei">⚠️</div><p>Could not load. Please try again.</p></div>';
+  }
 }
 
 async function addService(){
@@ -1155,7 +1161,10 @@ async function loadTodayReport(){
     document.getElementById('todayVisits').textContent=visits.length;
     document.getElementById('todayTotal').textContent=total.toLocaleString('en-IN');
     renderVisits('todayVisitList',visits);
-  }catch(e){console.error(e);}
+  }catch(e){
+    console.error(e);
+    document.getElementById('todayVisitList').innerHTML='<div class="empty-state"><div class="ei">⚠️</div><p>Could not load. Please try again.</p></div>';
+  }
 }
 
 async function loadRangeReport(){
@@ -1202,7 +1211,10 @@ async function loadReminders(){
         ${mob?`<div class="action-btns"><a href="tel:${mob}" class="call-btn">📞 Call</a><a href="https://wa.me/91${mob}?text=${waMsg}" class="wa-btn" target="_blank">💬 WhatsApp</a></div>`:'<p style="font-size:11px;color:#90A4AE;margin-top:6px">No mobile on record</p>'}
       </div>`;
     }).join('');
-  }catch(e){console.error(e);}
+  }catch(e){
+    console.error(e);
+    document.getElementById('reminderList').innerHTML='<div class="empty-state"><div class="ei">⚠️</div><p>Could not load. Please try again.</p></div>';
+  }
 }
 
 // ===== APPOINTMENTS =====
@@ -1274,7 +1286,10 @@ async function loadAppointments(){
         </div>
       </div>`;
     }).join('');
-  }catch(e){console.error(e);}
+  }catch(e){
+    console.error(e);
+    document.getElementById('apptList').innerHTML='<div class="empty-state"><div class="ei">⚠️</div><p>Could not load. Please try again.</p></div>';
+  }
 }
 
 async function updateApptStatus(id,status){
@@ -1319,7 +1334,10 @@ async function loadApptReminders(){
         </div>`:'<p style="font-size:11px;color:#90A4AE;margin-top:6px">No mobile on record</p>'}
       </div>`;
     }).join('');
-  }catch(e){console.error(e);}
+  }catch(e){
+    console.error(e);
+    document.getElementById('apptReminderList').innerHTML='<div class="empty-state"><div class="ei">⚠️</div><p>Could not load. Please try again.</p></div>';
+  }
 }
 
 // ===== UPGRADE & RAZORPAY =====
